@@ -1,6 +1,6 @@
 {
     "java.project.sourcePaths": [
-        "src"
+        "scr"
     ],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
