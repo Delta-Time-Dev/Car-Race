@@ -93,35 +93,7 @@ public class Settings {
         return new SportsCar();
     }
 
-    public static File getFile(String path) {
-        String clean = path.replace('/', File.separatorChar).replace('\\', File.separatorChar);
-        String[] prefixes = new String[] {
-            "",
-            ".." + File.separator,
-            "TopDownRacingGame" + File.separator
-        };
-        for (int i = 0; i < prefixes.length; i++) {
-            File f = new File(prefixes[i] + clean);
-            if (f.exists()) {
-                return f;
-            }
-        }
-        try {
-            CodeSource src = Settings.class.getProtectionDomain().getCodeSource();
-            if (src != null && src.getLocation() != null) {
-                URI uri = src.getLocation().toURI();
-                File dir = new File(uri);
-                for (int up = 0; up < 3 && dir != null; up++) {
-                    File f = new File(dir, clean);
-                    if (f.exists()) {
-                        return f;
-                    }
-                    dir = dir.getParentFile();
-                }
-            }
-        } catch (Exception e) {
-
-        }
-        return new File(clean);
-    }
+   public static File getFile(String path) {
+    return new File(path);
+}   
 }
